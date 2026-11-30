@@ -5,11 +5,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between transition-all duration-300" :class="scrolled ? 'h-14' : 'h-16'">
             {{-- Logo --}}
-            <a href="{{ url('/') }}" class="flex items-center gap-2.5 shrink-0 group">
-                <img src="{{ asset('images/logo-icon.png') }}" alt="BISA" class="h-9 w-9 transition-transform group-hover:scale-105 duration-200">
-                <span class="text-xl font-black text-charcoal-dark dark:text-white tracking-tight">BiSA</span>
-                <span class="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-extrabold bg-bisa-100 dark:bg-bisa-900/40 text-bisa-700 dark:text-bisa-300 rounded-full border border-bisa/20">EDTECH</span>
-            </a>
+<a href="{{ url('/') }}" class="flex items-center gap-2.5 shrink-0 group">
+    <!-- Ubah src ke mascot-bisa.png, sesuaikan tinggi, biarkan lebar auto (w-auto) agar tidak gepeng -->
+    <img src="{{ asset('images/logo.png') }}" alt="Maskot BISA" class="h-10 w-auto transition-transform group-hover:scale-110 group-hover:-rotate-3 duration-300">
+    
+    <span class="text-xl font-black text-charcoal-dark dark:text-white tracking-tight">BiSA</span>
+    
+    <span class="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-extrabold bg-bisa-100 dark:bg-bisa-900/40 text-bisa-700 dark:text-bisa-300 rounded-full border border-bisa/20">EDTECH</span>
+</a>
 
             {{-- Desktop Nav --}}
             <div class="hidden md:flex items-center gap-1 text-sm font-semibold text-gray-700 dark:text-gray-200">

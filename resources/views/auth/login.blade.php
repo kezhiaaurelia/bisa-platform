@@ -50,19 +50,6 @@
     </button>
 </form>
 
-{{-- Demo Accounts Quick Helper --}}
-<div class="mt-6 p-3.5 bg-gray-50 dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/10 text-[11px] text-gray-500 dark:text-gray-400">
-    <div class="font-bold text-charcoal-dark dark:text-gray-200 mb-1">Akun Akses BISA:</div>
-    <div class="flex justify-between items-center py-0.5">
-        <span>Admin: <strong class="text-charcoal-dark dark:text-white">admin@bisa.com</strong></span>
-        <span class="text-gray-400">pass: password</span>
-    </div>
-    <div class="flex justify-between items-center py-0.5">
-        <span>Siswa: <strong class="text-charcoal-dark dark:text-white">siswa@bisa.com</strong></span>
-        <span class="text-gray-400">pass: password</span>
-    </div>
-</div>
-
 <div class="mt-6 text-center text-xs text-gray-500 dark:text-gray-400">
     Belum punya akun?
     <a href="{{ route('register') }}" class="font-bold text-bisa hover:underline ml-1">Daftar sekarang</a>

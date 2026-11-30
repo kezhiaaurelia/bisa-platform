@@ -73,138 +73,15 @@
                 </div>
             </div>
 
-            {{-- Right Column: Academic Adventure Journey Map Showcase --}}
+            {{-- Right Column: BISA Mascot --}}
             <div class="lg:col-span-6 relative animate-slide-right">
-                {{-- Main Interactive Map Showcase Container --}}
-                <div class="relative bg-white dark:bg-[#161922] rounded-3xl p-6 sm:p-7 shadow-xl border border-gray-200/80 dark:border-white/10">
-
-                    {{-- Card Header: Map Subtest Title --}}
-                    <div class="flex items-center justify-between pb-4 mb-5 border-b border-gray-100 dark:border-white/10">
-                        <div class="flex items-center gap-3">
-                            <span class="w-10 h-10 rounded-2xl bg-bisa/15 text-bisa flex items-center justify-center text-lg font-black shadow-inner">
-                                <i class="bi bi-compass-fill"></i>
-                            </span>
-                            <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-bisa">Peta Belajar Aktif</span>
-                                <h3 class="text-sm font-extrabold text-charcoal-dark dark:text-white">Subtes: Penalaran Umum (SNBT)</h3>
-                            </div>
-                        </div>
-                        <span class="px-3 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold rounded-full border border-emerald-200 dark:border-emerald-800/40">
-                            Level 3 dari 6
-                        </span>
-                    </div>
-
-                    {{-- Curved Journey Route (Academic Path with Nodes) --}}
-                    <div class="space-y-4 relative py-2">
-                        {{-- Node 1: Completed --}}
-                        <div class="flex items-center gap-4 group">
-                            <div class="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500 text-white shadow-md shadow-emerald-500/20 shrink-0">
-                                <i class="bi bi-check-lg text-xl font-black"></i>
-                                <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-white dark:bg-[#161922] flex items-center justify-center text-[9px] font-bold text-emerald-600">1</span>
-                            </div>
-                            <div class="flex-1 min-w-0 bg-gray-50 dark:bg-white/5 p-3 rounded-2xl border border-gray-100 dark:border-white/5">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-charcoal-dark dark:text-white">Dasar Silogisme & Logika Proposisi</span>
-                                    <span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">100 / 100</span>
-                                </div>
-                                <span class="text-[11px] text-gray-500 dark:text-gray-400 block mt-0.5">Materi & 15 Soal • Selesai</span>
-                            </div>
-                        </div>
-
-                        {{-- Node 2: Completed --}}
-                        <div class="flex items-center gap-4 group">
-                            <div class="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500 text-white shadow-md shadow-emerald-500/20 shrink-0">
-                                <i class="bi bi-check-lg text-xl font-black"></i>
-                                <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-white dark:bg-[#161922] flex items-center justify-center text-[9px] font-bold text-emerald-600">2</span>
-                            </div>
-                            <div class="flex-1 min-w-0 bg-gray-50 dark:bg-white/5 p-3 rounded-2xl border border-gray-100 dark:border-white/5">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-charcoal-dark dark:text-white">Latihan Penalaran Deduktif & Analitik</span>
-                                    <span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">92 / 100</span>
-                                </div>
-                                <span class="text-[11px] text-gray-500 dark:text-gray-400 block mt-0.5">Mode Latihan Santai • Selesai</span>
-                            </div>
-                        </div>
-
-                        {{-- Node 3: Current / Active (Pulsing Glow!) --}}
-                        <div class="flex items-center gap-4 group">
-                            <div class="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-bisa text-white shadow-lg shadow-bisa/30 shrink-0 animate-pulse-glow">
-                                <i class="bi bi-stopwatch text-xl"></i>
-                                <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-500"></span>
-                                </span>
-                            </div>
-                            <div class="flex-1 min-w-0 bg-bisa-50/70 dark:bg-bisa-950/30 p-3 rounded-2xl border-2 border-bisa/50">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-black text-bisa-900 dark:text-bisa-200">Kuis Waktu: Penalaran Induktif</span>
-                                    <span class="text-[10px] font-extrabold px-2 py-0.5 bg-bisa text-white rounded-full uppercase tracking-wider">Aktif</span>
-                                </div>
-                                <span class="text-[11px] text-bisa-800 dark:text-bisa-300 block mt-0.5">15 Menit • Target Nilai: 80</span>
-                            </div>
-                        </div>
-
-                        {{-- Node 4: Locked --}}
-                        <div class="flex items-center gap-4 opacity-60">
-                            <div class="flex items-center justify-center w-12 h-12 rounded-2xl bg-gray-100 dark:bg-white/10 text-gray-400 dark:text-gray-500 shrink-0 border border-dashed border-gray-300 dark:border-white/20">
-                                <i class="bi bi-lock-fill text-lg"></i>
-                            </div>
-                            <div class="flex-1 min-w-0 bg-gray-50 dark:bg-white/5 p-3 rounded-2xl border border-dashed border-gray-200 dark:border-white/10">
-                                <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 block">Latihan Pola Bilangan & Geometri Soal</span>
-                                <span class="text-[10px] text-gray-400 block mt-0.5">Selesaikan Kuis Level 3 untuk membuka</span>
-                            </div>
-                        </div>
-
-                        {{-- Final Milestone Node --}}
-                        <div class="flex items-center gap-4 opacity-75">
-                            <div class="flex items-center justify-center w-12 h-12 rounded-2xl bg-gold-light dark:bg-amber-950/40 text-gold-dark dark:text-amber-400 shrink-0 border border-gold/40">
-                                <i class="bi bi-award-fill text-xl"></i>
-                            </div>
-                            <div class="flex-1 min-w-0 bg-gold-light/40 dark:bg-amber-950/20 p-3 rounded-2xl border border-gold/30">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-charcoal-dark dark:text-white">Milestone: Target Skor 720+ PTN</span>
-                                    <span class="text-[10px] font-extrabold text-gold-dark dark:text-amber-400">🏆 Kampus Impian</span>
-                                </div>
-                                <span class="text-[11px] text-gray-500 dark:text-gray-400 block mt-0.5">Prediksi Kelulusan STEI ITB / FK UI</span>
-                            </div>
-                        </div>
-                    </div>
+                <div class="relative min-h-[480px] flex items-center justify-center">
+                    <img
+                        src="{{ asset('images/logo.png') }}"
+                        alt="Maskot BISA"
+                        class="relative z-10 w-[390px] sm:w-[450px] lg:w-[520px] max-w-full h-auto object-contain animate-float"
+                    >
                 </div>
-
-                {{-- Staggered Pop-in Academic Stickers / Badges --}}
-                {{-- Sticker 1: Top Right --}}
-                <div class="hidden sm:flex absolute -top-5 -right-4 bg-white dark:bg-[#1A1E27] rounded-2xl shadow-xl border border-gray-200/80 dark:border-white/10 px-4 py-3 items-center gap-3 animate-sticker delay-150">
-                    <span class="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 flex items-center justify-center text-lg">
-                        <i class="bi bi-journal-check"></i>
-                    </span>
-                    <div>
-                        <div class="text-xs font-black text-charcoal-dark dark:text-white">10.000+ Soal</div>
-                        <div class="text-[11px] text-gray-500 dark:text-gray-400">Bank Soal & Pembahasan</div>
-                    </div>
-                </div>
-
-                {{-- Sticker 2: Bottom Left --}}
-                <div class="hidden sm:flex absolute -bottom-5 -left-4 bg-white dark:bg-[#1A1E27] rounded-2xl shadow-xl border border-gray-200/80 dark:border-white/10 px-4 py-3 items-center gap-3 animate-sticker delay-300">
-                    <span class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
-                        <i class="bi bi-fire"></i>
-                    </span>
-                    <div>
-                        <div class="text-xs font-black text-charcoal-dark dark:text-white">7 Hari Streak</div>
-                        <div class="text-[11px] text-gray-500 dark:text-gray-400">Konsistensi Belajar Siswa</div>
-                    </div>
-                </div>
-
-                {{-- Sticker 3: Right Center --}}
-                <div class="hidden md:flex absolute top-1/2 -right-6 -translate-y-1/2 bg-white dark:bg-[#1A1E27] rounded-2xl shadow-xl border border-gray-200/80 dark:border-white/10 px-4 py-2.5 items-center gap-2.5 animate-sticker delay-450">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm font-black">
-                        <i class="bi bi-trophy-fill"></i>
-                    </span>
-                    <div>
-                        <div class="text-xs font-black text-emerald-600 dark:text-emerald-400">98.4% Lulus</div>
-                        <div class="text-[10px] text-gray-400">PTN Favorit Pilihan 1 & 2</div>
-                    </div>
-                </div>
-
             </div>
         </div>
     </div>

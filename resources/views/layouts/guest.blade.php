@@ -50,7 +50,7 @@
         {{-- Logo --}}
         <div class="text-center mb-8">
             <a href="{{ url('/') }}" class="inline-block transition transform hover:scale-105">
-                <img src="{{ asset('images/logo-full.png') }}" alt="BISA" class="h-14 mx-auto dark:brightness-110">
+                <img src="{{ asset('images/logo.png') }}" alt="BISA" class="h-14 mx-auto dark:brightness-110">
             </a>
         </div>
 

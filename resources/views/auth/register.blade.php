@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="mb-6 text-center">
-    <h2 class="text-2xl font-black text-charcoal-dark dark:text-white tracking-tight">Mulai Petualangan Belajar 🚀</h2>
+    <h2 class="text-2xl font-black text-charcoal-dark dark:text-white tracking-tight">Mulai Petualangan Belajar</h2>
     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Daftar sekarang dan taklukkan ujian perguruan tinggi impianmu!</p>
 </div>
 

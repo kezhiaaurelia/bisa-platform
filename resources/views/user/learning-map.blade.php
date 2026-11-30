@@ -77,7 +77,7 @@
 
             {{-- Background decorative illustration --}}
             <div class="absolute -right-8 -bottom-8 opacity-15 pointer-events-none hidden md:block">
-                <img src="{{ asset('images/logo-icon.png') }}" alt="" class="w-64 h-64">
+                <img src="{{ asset('images/logo.png') }}" alt="" class="w-64 h-64">
             </div>
         </div>
     </div>
