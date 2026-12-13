@@ -61,13 +61,16 @@
 
                     {{-- Question Stimulus Image (if any) --}}
                     @if($currentQuestion->image)
-                        <div class="mb-6 rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 p-2 inline-block max-w-full">
-                            <a href="{{ asset('storage/' . $currentQuestion->image) }}" target="_blank" title="Klik untuk memperbesar gambar stimulus" class="block relative group cursor-zoom-in">
+                        <div class="mb-6 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-2 inline-block max-w-full">
+                            <button type="button"
+                                    @click="$dispatch('open-lightbox', { src: '{{ asset('storage/' . $currentQuestion->image) }}', caption: 'Stimulus Soal No. {{ $qIndex }}' })"
+                                    title="Klik untuk memperbesar gambar stimulus"
+                                    class="block relative group cursor-zoom-in focus:outline-none">
                                 <img src="{{ asset('storage/' . $currentQuestion->image) }}" alt="Stimulus Soal {{ $qIndex }}" class="max-h-80 w-auto rounded-xl object-contain">
-                                <span class="absolute bottom-2 right-2 px-2.5 py-1 bg-black/75 text-white text-[11px] font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition flex items-center gap-1.5 shadow">
+                                <span class="absolute bottom-2 right-2 px-3 py-1.5 bg-slate-900/80 text-white text-[11px] font-semibold rounded-full opacity-0 group-hover:opacity-100 transition flex items-center gap-1.5 shadow">
                                     <i class="bi bi-arrows-fullscreen"></i> Perbesar Gambar
                                 </span>
-                            </a>
+                            </button>
                         </div>
                     @endif
 
@@ -224,7 +227,7 @@
 
             {{-- Question Navigator Sidebar (Col 4) --}}
             <div class="lg:col-span-1">
-                <div class="bg-white dark:bg-[#161922] rounded-3xl p-6 border border-gray-100 dark:border-white/10 shadow-sm sticky top-24 transition-colors duration-200">
+                <div class="bg-white dark:bg-[#161922] rounded-3xl p-6 border border-gray-100 dark:border-white/10 shadow-sm sticky top-26 transition-colors duration-200">
                     <h4 class="text-xs font-extrabold text-charcoal-dark dark:text-white uppercase tracking-wider mb-4">Nomor Soal</h4>
 
                     <div class="grid grid-cols-5 gap-2">

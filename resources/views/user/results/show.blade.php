@@ -57,10 +57,11 @@
 
             {{-- Action Buttons --}}
             <div class="flex flex-wrap items-center justify-center gap-4 mt-8 pt-6 border-t border-gray-100 dark:border-white/10">
-                <a href="{{ route('map.show') }}" class="px-5 py-2.5 bg-bisa hover:bg-bisa-dark text-white text-xs font-bold rounded-xl transition shadow-md shadow-bisa/20 flex items-center gap-2 transform hover:-translate-y-0.5">
-                    <span>🗺️ Lanjut ke Peta Belajar</span>
+                <a href="{{ route('map.show') }}" class="px-6 py-2.5 bg-bisa hover:bg-bisa-dark text-white text-xs font-bold rounded-full transition shadow-md shadow-bisa/20 flex items-center gap-2 transform hover:-translate-y-0.5">
+                    <i class="bi bi-map-fill"></i>
+                    <span>Lanjut ke Peta Belajar</span>
                 </a>
-                <a href="{{ route('dashboard') }}" class="px-5 py-2.5 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-charcoal dark:text-white text-xs font-bold rounded-xl transition">
+                <a href="{{ route('dashboard') }}" class="px-6 py-2.5 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-charcoal dark:text-white text-xs font-bold rounded-full transition">
                     Ke Dashboard
                 </a>
             </div>
@@ -115,6 +116,16 @@
                         <div class="text-sm font-medium text-charcoal-dark dark:text-gray-200 leading-relaxed mb-4">
                             {!! nl2br(e($q->question_text)) !!}
                         </div>
+
+                        @if($q->image)
+                            <div class="mb-4 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-2 inline-block max-w-full">
+                                <button type="button"
+                                        @click="$dispatch('open-lightbox', { src: '{{ asset('storage/' . $q->image) }}', caption: 'Stimulus Soal No. {{ $num }}' })"
+                                        class="block relative group cursor-zoom-in focus:outline-none">
+                                    <img src="{{ asset('storage/' . $q->image) }}" alt="Stimulus Soal {{ $num }}" class="max-h-56 w-auto rounded-xl object-contain">
+                                </button>
+                            </div>
+                        @endif
 
                         {{-- Choices comparison --}}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-4">

@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-bisa: #F5921B;
+    --color-bisa-light: #FFF3E6;
+    --color-bisa-dark: #D47A0F;
+    --color-bisa-50: #FFF8F0;
+    --color-bisa-100: #FFEFD9;
+    --color-bisa-200: #FFDDB3;
+    --color-bisa-300: #FFC880;
+    --color-bisa-400: #FFAB4D;
+    --color-bisa-500: #F5921B;
+    --color-bisa-600: #D47A0F;
+    --color-bisa-700: #B3650A;
+    --color-bisa-800: #8C4F08;
+    --color-bisa-900: #6B3C06;
+
+    --color-charcoal: #2B2E38;
+    --color-charcoal-light: #3E4250;
+    --color-charcoal-dark: #1A1D24;
+
+    --color-surface-dark: #12141A;
+    --color-card-dark: #1A1E27;
+    --color-card-border-dark: #2A2F3A;
+
+    --color-gold: #FFB800;
+    --color-gold-light: #FFF8E1;
+    --color-gold-dark: #E0A200;
+
+    --color-success: #22C55E;
+    --color-success-light: #F0FDF4;
+    --color-danger: #EF4444;
+    --color-danger-light: #FEF2F2;
+    --color-info: #3B82F6;
+    --color-info-light: #EFF6FF;
+}
+
+[x-cloak] { display: none !important; }
+
+/*
+|--------------------------------------------------------------------------
+| BISA Admin — restrained motion
+|--------------------------------------------------------------------------
+| The admin area should feel like a real product, not a marketing template.
+| Keep motion short and functional.
+*/
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(.99); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in-up { animation: fadeInUp .28s ease-out both; }
+.animate-fade-in-down { animation: fadeInDown .24s ease-out both; }
+.animate-scale-in { animation: scaleIn .2s ease-out both; }
+
+/* Keep old class names harmless if a page still references them. */
+.animate-slide-left,
+.animate-slide-right,
+.animate-sticker,
+.animate-float,
+.animate-pulse-glow {
+    animation: none;
+}
+
+.delay-75 { animation-delay: 75ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-250 { animation-delay: 250ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-350 { animation-delay: 350ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .35s ease, transform .35s ease;
+}
+[data-reveal="left"] { transform: translateX(-12px); }
+[data-reveal="right"] { transform: translateX(12px); }
+[data-reveal].revealed {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* Theme transition */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, fill .2s ease, stroke .2s ease !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Shared surfaces
+|--------------------------------------------------------------------------
+| These rules make older Blade pages follow the same theme even when a
+| page still contains a plain bg-white/bg-gray-* utility.
+*/
+.dark body {
+    background-color: var(--color-surface-dark);
+    color: #E5E7EB;
+}
+
+/* White surfaces must never remain bright in dark mode. */
+.dark .bg-white {
+    background-color: var(--color-card-dark) !important;
+}
+
+/* Common neutral surfaces */
+.dark .bg-gray-50,
+.dark .bg-gray-50\/70,
+.dark .bg-gray-50\/80 {
+    background-color: #171B24 !important;
+}
+.dark .bg-gray-100 {
+    background-color: #202530 !important;
+}
+.dark .bg-gray-200 {
+    background-color: #2A303C !important;
+}
+
+/* Common borders */
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-200\/80 {
+    border-color: var(--color-card-border-dark) !important;
+}
+
+/* Inputs/selects/textarea */
+.dark input,
+.dark textarea,
+.dark select {
+    color-scheme: dark;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #737B8C;
+}
+
+/* Keep the BISA orange as the main brand accent. */
+.dark .text-bisa { color: #FFAB4D !important; }
+.dark .border-bisa { border-color: #D47A0F !important; }
+
+/* Replace old purple accents with the BISA accent without changing meaning. */
+.bg-purple-50,
+.bg-purple-50\/60 {
+    background-color: var(--color-bisa-50) !important;
+}
+.bg-purple-100 { background-color: var(--color-bisa-100) !important; }
+.bg-purple-200,
+.border-purple-200,
+.border-purple-200\/80 { border-color: var(--color-bisa-200) !important; }
+.text-purple-900,
+.text-purple-700,
+.text-purple-600 { color: var(--color-bisa-800) !important; }
+.focus\:ring-purple-400:focus,
+.focus\:ring-purple-500:focus,
+.focus\:ring-purple-600:focus {
+    --tw-ring-color: rgb(245 146 27 / .35) !important;
+}
+.dark .bg-purple-50,
+.dark .bg-purple-50\/60 {
+    background-color: #2A2118 !important;
+}
+.dark .bg-purple-100 { background-color: #3A2A1A !important; }
+.dark .border-purple-200,
+.dark .border-purple-200\/80 { border-color: #6B4720 !important; }
+.dark .text-purple-900,
+.dark .text-purple-700,
+.dark .text-purple-600 { color: #FFB866 !important; }
+
+/* Avoid a bright inline badge inside dark pages. */
+.dark .bg-white.p-1 {
+    background-color: #202530 !important;
+    border-color: #343B49 !important;
+}
+
+/* Links that used generic blue should remain readable but not compete with BISA. */
+.dark .text-blue-600,
+.dark .text-blue-500 { color: #7DB3FF !important; }
+
+/* Subtle glass surface, used only where a page already asks for it. */
+.glass-panel {
+    background: rgba(255, 255, 255, .96);
+    border: 1px solid #E5E7EB;
+}
+.dark .glass-panel {
+    background: #1A1E27;
+    border-color: #2A2F3A;
+}
+
+/* Scrollbar */
+.dark ::-webkit-scrollbar { width: 8px; height: 8px; }
+.dark ::-webkit-scrollbar-track { background: #0F1117; }
+.dark ::-webkit-scrollbar-thumb {
+    background: #2A303C;
+    border-radius: 6px;
+}
+.dark ::-webkit-scrollbar-thumb:hover { background: #3A4252; }

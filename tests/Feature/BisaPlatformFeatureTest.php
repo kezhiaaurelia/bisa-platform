@@ -163,4 +163,34 @@ class BisaPlatformFeatureTest extends TestCase
         $user->refresh();
         $this->assertTrue($user->is_premium);
     }
+
+    public function test_admin_pages_render_without_errors(): void
+    {
+        $admin = User::factory()->create(['role' => UserRole::Admin]);
+
+        $routes = [
+            '/admin/dashboard',
+            '/admin/users',
+            '/admin/categories',
+            '/admin/categories/create',
+            '/admin/subjects',
+            '/admin/subjects/create',
+            '/admin/questions',
+            '/admin/questions/create',
+            '/admin/quizzes',
+            '/admin/quizzes/create',
+            '/admin/tryout-events',
+            '/admin/tryout-events/create',
+            '/admin/live-classes',
+            '/admin/live-classes/create',
+            '/admin/transactions',
+            '/admin/moderation',
+            '/admin/analytics',
+            '/admin/import',
+        ];
+
+        foreach ($routes as $uri) {
+            $this->actingAs($admin)->get($uri)->assertStatus(200);
+        }
+    }
 }

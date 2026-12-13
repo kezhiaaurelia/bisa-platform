@@ -73,44 +73,92 @@ class ImportController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'file' => ['required', 'file', 'mimes:csv,txt,xlsx'],
+            'file' => ['required', 'file', 'mimes:csv,txt'],
         ]);
 
         $file = $request->file('file');
         $path = $file->getRealPath();
 
         $rows = [];
-        if (($handle = fopen($path, 'r')) !== false) {
-            // Read header
-            $header = fgetcsv($handle, 4000, ',');
 
-            $lineNumber = 1;
-            while (($data = fgetcsv($handle, 4000, ',')) !== false) {
-                $lineNumber++;
-                if (count($data) < 9) {
-                    continue; // Skip empty/malformed rows
+        if (($handle = fopen($path, 'r')) !== false) {
+
+            // Baca header CSV
+            $header = fgetcsv($handle, 0, ',');
+
+            if ($header !== false) {
+                // Hilangkan BOM jika file berasal dari Excel
+                $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', $header[0]);
+
+                $header = array_map(
+                    fn ($value) => strtolower(trim($value)),
+                    $header
+                );
+
+                $expectedHeaders = [
+                    'category',
+                    'subject',
+                    'question',
+                    'option_a',
+                    'option_b',
+                    'option_c',
+                    'option_d',
+                    'option_e',
+                    'correct_answer',
+                    'explanation',
+                    'difficulty',
+                ];
+
+                if ($header !== $expectedHeaders) {
+                    fclose($handle);
+
+                    return back()->with(
+                        'error',
+                        'Format header CSV tidak sesuai template. Silakan unduh template terbaru.'
+                    );
                 }
 
-                $rows[] = [
-                    'line' => $lineNumber,
-                    'category' => trim($data[0] ?? ''),
-                    'subject' => trim($data[1] ?? ''),
-                    'question' => trim($data[2] ?? ''),
-                    'option_a' => trim($data[3] ?? ''),
-                    'option_b' => trim($data[4] ?? ''),
-                    'option_c' => trim($data[5] ?? ''),
-                    'option_d' => trim($data[6] ?? ''),
-                    'option_e' => trim($data[7] ?? ''),
-                    'correct_answer' => strtoupper(trim($data[8] ?? '')),
-                    'explanation' => trim($data[9] ?? ''),
-                    'difficulty' => strtolower(trim($data[10] ?? 'medium')),
-                ];
+                $lineNumber = 1;
+
+                while (($data = fgetcsv($handle, 0, ',')) !== false) {
+                    $lineNumber++;
+
+                    // Lewati baris kosong
+                    if (count(array_filter($data, fn ($v) => trim((string) $v) !== '')) === 0) {
+                        continue;
+                    }
+
+                    if (count($data) !== count($expectedHeaders)) {
+                        continue;
+                    }
+
+                    $row = array_combine($expectedHeaders, $data);
+
+                    $rows[] = [
+                        'line' => $lineNumber,
+                        'category' => trim($row['category']),
+                        'subject' => trim($row['subject']),
+                        'question' => trim($row['question']),
+                        'option_a' => trim($row['option_a']),
+                        'option_b' => trim($row['option_b']),
+                        'option_c' => trim($row['option_c']),
+                        'option_d' => trim($row['option_d']),
+                        'option_e' => trim($row['option_e']),
+                        'correct_answer' => strtoupper(trim($row['correct_answer'])),
+                        'explanation' => trim($row['explanation']),
+                        'difficulty' => strtolower(trim($row['difficulty'])),
+                    ];
+                }
             }
+
             fclose($handle);
         }
 
         if (empty($rows)) {
-            return back()->with('error', 'File kosong atau format tidak sesuai template.');
+            return back()->with(
+                'error',
+                'File kosong atau tidak memiliki data soal yang valid.'
+            );
         }
 
         // VALIDATION PHASE: Validate ALL rows before inserting any into database!

@@ -7,7 +7,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {{-- Top Sticky Header with Countdown Timer --}}
-        <div class="bg-white dark:bg-[#161922] rounded-2xl p-4 sm:p-5 border border-gray-100 dark:border-white/10 shadow-sm mb-6 flex items-center justify-between gap-4 sticky top-16 z-30 transition-colors duration-200 animate-fade-in-down">
+        <div class="bg-white/95 dark:bg-[#161922]/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/10 shadow-sm mb-6 flex items-center justify-between gap-4 sticky top-22 z-30 transition-colors duration-200 animate-fade-in-down">
             <div>
                 <span class="text-xs text-purple-700 dark:text-purple-300 font-bold uppercase tracking-wider block">
                     ⏱️ {{ $quiz->title }}
@@ -68,13 +68,16 @@
 
                     {{-- Question Stimulus Image (if any) --}}
                     @if($currentQuestion->image)
-                        <div class="mb-6 rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 p-2 inline-block max-w-full">
-                            <a href="{{ asset('storage/' . $currentQuestion->image) }}" target="_blank" title="Klik untuk memperbesar gambar stimulus" class="block relative group cursor-zoom-in">
+                        <div class="mb-6 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-2 inline-block max-w-full">
+                            <button type="button"
+                                    @click="$dispatch('open-lightbox', { src: '{{ asset('storage/' . $currentQuestion->image) }}', caption: 'Stimulus Soal No. {{ $qIndex }}' })"
+                                    title="Klik untuk memperbesar gambar stimulus"
+                                    class="block relative group cursor-zoom-in focus:outline-none">
                                 <img src="{{ asset('storage/' . $currentQuestion->image) }}" alt="Stimulus Soal {{ $qIndex }}" class="max-h-80 w-auto rounded-xl object-contain">
-                                <span class="absolute bottom-2 right-2 px-2.5 py-1 bg-black/75 text-white text-[11px] font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition flex items-center gap-1.5 shadow">
+                                <span class="absolute bottom-2 right-2 px-3 py-1.5 bg-slate-900/80 text-white text-[11px] font-semibold rounded-full opacity-0 group-hover:opacity-100 transition flex items-center gap-1.5 shadow">
                                     <i class="bi bi-arrows-fullscreen"></i> Perbesar Gambar
                                 </span>
-                            </a>
+                            </button>
                         </div>
                     @endif
 
@@ -140,7 +143,7 @@
 
             {{-- Question Jump Sidebar (Col 4) --}}
             <div class="lg:col-span-1">
-                <div class="bg-white dark:bg-[#161922] rounded-3xl p-6 border border-gray-100 dark:border-white/10 shadow-sm sticky top-36 transition-colors duration-200">
+                <div class="bg-white dark:bg-[#161922] rounded-3xl p-6 border border-gray-100 dark:border-white/10 shadow-sm sticky top-44 transition-colors duration-200">
                     <h4 class="text-xs font-extrabold text-charcoal-dark dark:text-white uppercase tracking-wider mb-4">Navigasi Soal</h4>
 
                     <div class="grid grid-cols-5 gap-2">
@@ -234,18 +237,18 @@
             if (data.success) {
                 // Deselect all
                 document.querySelectorAll('.quiz-option-button').forEach(btn => {
-                    btn.classList.remove('border-purple-600', 'bg-purple-50', 'text-purple-900', 'shadow-sm');
-                    btn.classList.add('border-gray-100');
+                    btn.classList.remove('border-purple-600', 'bg-purple-50', 'dark:bg-purple-950/30', 'text-purple-900', 'dark:text-purple-200', 'shadow-sm');
+                    btn.classList.add('border-gray-100', 'dark:border-white/10', 'bg-white', 'dark:bg-[#1E222D]', 'text-charcoal', 'dark:text-gray-200');
                 });
                 document.querySelectorAll('[id^="quiz-badge-"]').forEach(badge => {
-                    badge.className = 'w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 transition bg-gray-100 text-charcoal';
+                    badge.className = 'w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 transition bg-gray-100 dark:bg-white/10 text-charcoal dark:text-gray-200';
                 });
 
                 // Select chosen
                 const chosen = document.getElementById('quiz-opt-' + optionId);
                 const chosenBadge = document.getElementById('quiz-badge-' + optionId);
-                chosen.classList.remove('border-gray-100');
-                chosen.classList.add('border-purple-600', 'bg-purple-50', 'text-purple-900', 'shadow-sm');
+                chosen.classList.remove('border-gray-100', 'dark:border-white/10', 'bg-white', 'dark:bg-[#1E222D]', 'text-charcoal', 'dark:text-gray-200');
+                chosen.classList.add('border-purple-600', 'bg-purple-50', 'dark:bg-purple-950/30', 'text-purple-900', 'dark:text-purple-200', 'shadow-sm');
                 chosenBadge.className = 'w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 transition bg-purple-600 text-white';
 
                 // Update sidebar button

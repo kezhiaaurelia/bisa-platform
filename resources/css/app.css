@@ -235,3 +235,88 @@ html.theme-transitioning *::after {
 .dark ::-webkit-scrollbar-thumb:hover {
     background: #3B4459;
 }
+
+/* Thin sleek scrollbar for Admin Sidebar */
+.custom-admin-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+.custom-admin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-admin-scroll::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 9999px;
+}
+.dark .custom-admin-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* Hide horizontal scrollbar for scrollable pill bars */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Creative Editorial Motion Utilities */
+@keyframes bobSlow {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(1.2deg);
+    }
+}
+
+@keyframes bobReverse {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(7px) rotate(-1.5deg);
+    }
+}
+
+@keyframes dashFlow {
+    to {
+        stroke-dashoffset: -48;
+    }
+}
+
+.animate-bob-slow {
+    animation: bobSlow 5.2s ease-in-out infinite;
+}
+
+.animate-bob-reverse {
+    animation: bobReverse 4.6s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+    animation: dashFlow 2.6s linear infinite;
+}
+
+.sticker-badge {
+    box-shadow: 0 10px 25px -8px rgba(43, 46, 56, 0.14), 0 4px 0 rgba(43, 46, 56, 0.08);
+}
+
+.dark .sticker-badge {
+    box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.55), 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Accessibility: respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

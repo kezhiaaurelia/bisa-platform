@@ -57,6 +57,11 @@ class Question extends Model
         return $this->hasMany(QuestionOption::class)->where('is_correct', true);
     }
 
+    public function userAnswers(): HasMany
+    {
+        return $this->hasMany(UserAnswer::class);
+    }
+
     public function isMultiple(): bool
     {
         return $this->question_type === 'multiple';
