@@ -49,7 +49,7 @@
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 relative z-10">
         {{-- Chat Box Area --}}
-        <div x-data="kakaiChat()" class="bg-white dark:bg-[#161922] rounded-[32px] border border-charcoal/10 dark:border-white/10 shadow-xl overflow-hidden flex flex-col h-[620px] animate-fade-in-up">
+        <div x-data="kakaiChat(@js($history), @js($quota), @js($focusQuestion), @js($enabled))" class="bg-white dark:bg-[#161922] rounded-[32px] border border-charcoal/10 dark:border-white/10 shadow-xl overflow-hidden flex flex-col h-[620px] animate-fade-in-up">
 
             {{-- Message History Container --}}
             <div class="flex-1 overflow-y-auto p-6 space-y-4" id="chatContainer">
@@ -62,11 +62,21 @@
                         </template>
 
                         <div :class="msg.role === 'user' ? 'bg-bisa text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-lg text-sm shadow-md' : 'bg-[#FFFBF5] dark:bg-white/5 text-charcoal-dark dark:text-gray-100 rounded-2xl rounded-tl-none px-5 py-4 max-w-xl text-sm border border-charcoal/10 dark:border-white/5 space-y-2.5'">
-                            <div class="font-medium leading-relaxed" x-text="msg.content"></div>
+                            <div class="font-medium leading-relaxed whitespace-pre-line" x-text="msg.content"></div>
 
                             {{-- Detailed Structured Cards from KakAI --}}
                             <template x-if="msg.cards">
                                 <div class="space-y-2 mt-3 pt-3 border-t border-charcoal/10 dark:border-white/10 text-xs">
+                                    <template x-if="msg.cards.step_by_step && msg.cards.step_by_step.length">
+                                        <div class="p-3 bg-slate-100 dark:bg-white/10 text-charcoal-dark dark:text-gray-200 rounded-xl">
+                                            <span class="font-bold block mb-1">Langkah-langkah:</span>
+                                            <ol class="list-decimal pl-4 space-y-1">
+                                                <template x-for="(step, i) in msg.cards.step_by_step" :key="i">
+                                                    <li class="whitespace-pre-line" x-text="step"></li>
+                                                </template>
+                                            </ol>
+                                        </div>
+                                    </template>
                                     <template x-if="msg.cards.concept">
                                         <div class="p-3 bg-blue-50 dark:bg-blue-950/30 text-blue-900 dark:text-blue-200 rounded-xl">
                                             <span class="font-bold block mb-0.5"><i class="bi bi-bullseye mr-1"></i>Konsep Kunci:</span>
@@ -131,6 +141,10 @@
                         <i class="bi bi-send-fill text-xs"></i>
                     </button>
                 </form>
+                <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+                    <span>Sisa pertanyaan hari ini: <b x-text="quota.remaining"></b>/<span x-text="quota.limit"></span></span>
+                    <button type="button" @click="clearHistory()" class="hover:text-red-500 transition">Hapus riwayat</button>
+                </div>
             </div>
         </div>
     </div>
@@ -138,22 +152,48 @@
 
 @push('scripts')
 <script>
-function kakaiChat() {
+function kakaiChat(history, quota, focusQuestion, enabled) {
+    const greeting = {
+        role: 'assistant',
+        content: 'Halo pejuang PTN! Aku KakAI, tutor AI pribadimu di BISA. Ada konsep materi, trik rumus cepat, atau soal sulit yang ingin kamu bedah bersamaku hari ini?',
+        cards: null
+    };
+
     return {
         inputPrompt: '',
         loading: false,
-        messages: [
-            {
-                role: 'assistant',
-                content: 'Halo pejuang PTN! Aku KakAI, tutor AI pribadimu di BISA. Ada konsep materi, trik rumus cepat, atau soal sulit yang ingin kamu bedah bersamaku hari ini?',
-                cards: null
+        quota: quota,
+        messages: (history && history.length) ? history : [greeting],
+
+        init() {
+            this.scrollToBottom();
+
+            if (!enabled) {
+                this.messages.push({ role: 'assistant', content: 'KakAI belum diaktifkan oleh pengelola. Coba lagi nanti ya.', cards: null });
+                return;
             }
-        ],
-        async sendMessage() {
-            if (!this.inputPrompt.trim() || this.loading) return;
-            const prompt = this.inputPrompt;
-            this.messages.push({ role: 'user', content: prompt, cards: null });
+
+            // Dibuka dari tombol "Tanya KakAI soal ini": kirim sekali saja.
+            if (focusQuestion) {
+                window.history.replaceState({}, '', window.location.pathname);
+                this.send('Tolong jelaskan soal ini langkah demi langkah:\n"' + focusQuestion.preview + '"', focusQuestion.id);
+            }
+        },
+
+        sendMessage() {
+            const text = this.inputPrompt;
             this.inputPrompt = '';
+            return this.send(text, null);
+        },
+
+        sendPredefined(text) {
+            return this.send(text, null);
+        },
+
+        async send(text, questionId) {
+            if (!text || !text.trim() || this.loading) return;
+
+            this.messages.push({ role: 'user', content: text, cards: null });
             this.loading = true;
             this.scrollToBottom();
 
@@ -162,22 +202,33 @@ function kakaiChat() {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
+                        'Accept': 'application/json',
                         'X-CSRF-TOKEN': '{{ csrf_token() }}'
                     },
-                    body: JSON.stringify({ prompt: prompt })
+                    body: JSON.stringify({ prompt: text, question_id: questionId })
                 });
-                const data = await res.json();
-                if (data.success && data.reply) {
-                    this.messages.push({
-                        role: 'assistant',
-                        content: data.reply.summary,
-                        cards: data.reply
-                    });
+                const data = await res.json().catch(() => ({}));
+
+                if (typeof data.remaining === 'number') {
+                    this.quota.remaining = data.remaining;
+                }
+
+                if (res.ok && data.success && data.reply) {
+                    this.messages.push({ role: 'assistant', content: data.reply.summary, cards: data.reply });
+                } else {
+                    let msg = data.message;
+                    if (!msg && data.errors) {
+                        const first = Object.values(data.errors)[0];
+                        msg = Array.isArray(first) ? first[0] : null;
+                    }
+                    if (!msg && res.status === 419) msg = 'Sesi halaman sudah habis. Muat ulang halaman lalu coba lagi ya.';
+                    if (!msg && res.status === 429) msg = 'Kamu terlalu cepat bertanya. Tunggu sebentar lalu coba lagi ya.';
+                    this.messages.push({ role: 'assistant', content: msg || 'KakAI sedang bermasalah. Coba lagi beberapa saat lagi ya.', cards: null });
                 }
             } catch (e) {
                 this.messages.push({
                     role: 'assistant',
-                    content: 'Maaf, terjadi gangguan koneksi sementara. KakAI siap menjawab pertanyaanmu lagi dalam beberapa saat.',
+                    content: 'Maaf, terjadi gangguan koneksi sementara. Coba kirim lagi dalam beberapa saat.',
                     cards: null
                 });
             } finally {
@@ -185,10 +236,21 @@ function kakaiChat() {
                 this.scrollToBottom();
             }
         },
-        sendPredefined(text) {
-            this.inputPrompt = text;
-            this.sendMessage();
+
+        async clearHistory() {
+            if (!confirm('Hapus seluruh riwayat percakapan dengan KakAI? Jatah harian tidak ikut kembali.')) return;
+
+            try {
+                const res = await fetch("{{ route('kakai.clear') }}", {
+                    method: 'DELETE',
+                    headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' }
+                });
+                if (res.ok) this.messages = [greeting];
+            } catch (e) {
+                // abaikan, riwayat tetap tampil
+            }
         },
+
         scrollToBottom() {
             this.$nextTick(() => {
                 const el = document.getElementById('chatContainer');

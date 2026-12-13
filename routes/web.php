@@ -89,7 +89,8 @@ Route::middleware('auth')->group(function () {
 
     // 6. KakAI (Tutor AI Interaktif 24/7)
     Route::get('/kak-ai', [AiTutorController::class, 'index'])->name('kakai.index');
-    Route::post('/kak-ai/ask', [AiTutorController::class, 'ask'])->name('kakai.ask');
+    Route::post('/kak-ai/ask', [AiTutorController::class, 'ask'])->middleware('throttle:6,1')->name('kakai.ask');
+    Route::delete('/kak-ai/riwayat', [AiTutorController::class, 'clear'])->name('kakai.clear');
 
     // 7. Kelas Live Interaktif
     Route::get('/kelas-live', [LiveClassController::class, 'index'])->name('live-classes.index');

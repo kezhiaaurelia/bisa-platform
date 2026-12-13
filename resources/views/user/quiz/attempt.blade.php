@@ -223,7 +223,7 @@
         const statusEl = document.getElementById('saveStatus');
         statusEl.textContent = 'Menyimpan jawaban...';
 
-        fetch('{{ route('quiz.answer', ['attemptId' => $attempt->id, 'questionId' => $currentQuestion->id]) }}', {
+        fetch('{{ route('quiz.saveAnswer', ['attemptId' => $attempt->id, 'questionId' => $currentQuestion->id]) }}', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

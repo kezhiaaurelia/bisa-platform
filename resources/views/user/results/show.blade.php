@@ -162,6 +162,12 @@
                                 {!! nl2br(e($q->explanation ?? 'Tidak ada pembahasan khusus untuk soal ini.')) !!}
                             </div>
                         </div>
+
+                        <a href="{{ route('kakai.index', ['question' => $q->id]) }}"
+                           class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bisa-50 dark:bg-bisa-950/40 text-bisa hover:bg-bisa hover:text-white text-xs font-bold transition">
+                            <i class="bi bi-robot"></i>
+                            <span>Tanya KakAI soal ini</span>
+                        </a>
                     </div>
                 @endforeach
             </div>

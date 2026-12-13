@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Subject;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class BisaPlatformFeatureTest extends TestCase
@@ -123,6 +124,22 @@ class BisaPlatformFeatureTest extends TestCase
 
     public function test_user_can_ask_kakai_tutor_ai(): void
     {
+        config([
+            'kakai.provider' => 'groq',
+            'kakai.providers.groq.api_key' => 'kunci-uji',
+        ]);
+        Http::fake([
+            'api.groq.com/*' => Http::response([
+                'choices' => [['message' => ['content' => json_encode([
+                    'summary' => 'Silogisme adalah penarikan kesimpulan dari dua premis.',
+                    'concept' => null,
+                    'step_by_step' => [],
+                    'speed_trick' => null,
+                    'analogy' => null,
+                ])], 'finish_reason' => 'stop']],
+            ], 200),
+        ]);
+
         $user = User::factory()->create(['role' => UserRole::User]);
 
         $response = $this->actingAs($user)->postJson('/kak-ai/ask', [

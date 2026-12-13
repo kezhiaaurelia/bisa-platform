@@ -368,6 +368,7 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    'Accept': 'application/json',
                     'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
                 body: JSON.stringify({ question_id: questionId })
@@ -381,6 +382,8 @@
 
                 loading.classList.add('hidden');
                 body.classList.remove('hidden');
+            } else {
+                loading.textContent = data.message || 'KakAI belum bisa menjawab. Coba lagi ya.';
             }
         } catch (e) {
             loading.textContent = 'Terjadi kendala saat menghubungi KakAI. Silakan coba kembali.';
