@@ -110,7 +110,33 @@
             </form>
         </div>
 
+        {{-- Riwayat tiket milik pengguna, termasuk balasan dari admin --}}
+        <div class="bg-white dark:bg-[#161922] rounded-3xl p-6 sm:p-8 border border-gray-100 dark:border-white/10 shadow-sm mt-8">
+            <h2 class="text-base font-extrabold text-charcoal-dark dark:text-white mb-4">Riwayat Tiket Saya</h2>
+
+            @forelse($tickets as $ticket)
+                <div class="py-4 border-t border-gray-100 dark:border-white/10 first:border-t-0 first:pt-0">
+                    <div class="flex items-start justify-between gap-3">
+                        <h3 class="text-sm font-bold text-charcoal-dark dark:text-white">{{ $ticket->subject }}</h3>
+                        <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300">
+                            {{ $ticket->status === 'open' ? 'Menunggu balasan' : ($ticket->status === 'resolved' ? 'Terjawab' : 'Ditutup') }}
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-gray-400 mt-0.5">{{ $ticket->created_at->format('d/m/Y H:i') }}</p>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 mt-2 whitespace-pre-line">{{ $ticket->message }}</p>
+
+                    @if($ticket->admin_reply)
+                        <div class="mt-3 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10 p-3">
+                            <p class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1">Balasan tim akademik</p>
+                            <p class="text-xs text-charcoal-dark dark:text-gray-200 whitespace-pre-line">{{ $ticket->admin_reply }}</p>
+                        </div>
+                    @endif
+                </div>
+            @empty
+                <p class="text-xs text-gray-500 dark:text-gray-400">Belum ada tiket. Pertanyaan atau laporan yang kamu kirim akan muncul di sini.</p>
+            @endforelse
+        </div>
+
     </div>
 </div>
 @endsection
-
